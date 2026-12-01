@@ -1,0 +1,108 @@
+Situationsliste eines zweiten Prüfers (KI-Modell derselben Familie), 2026-11-30.
+Auftrag: allein aus der Beschreibung Fassung 2 (vor zwei Ergänzungen zum Tick-Satz und zur Folgerung) die Situationen ableiten, die in
+Prüfläufen vorkommen sollten. Er las nur diese Beschreibung, weder die Fehlerliste noch die 19 Situationen der Demo. Wortlaut seines
+Berichts, Tupel (arrival, urgent, gate, crane).
+
+Zeit und Eingaben
+1. Zwei maßgebliche Zeitpunkte (z. B. Ankunft und Freiwerden einer Spur, Kranende und Gate-Ende) liegen bei großen Zeitwerten (feiner Tick, etwa ab 10^8) genau 1 Tick auseinander (Gleichheit nur bei gleichen Zahlen).
+2. Bei ebenso großen Zeitwerten fallen zwei solche Zeitpunkte exakt zusammen (dieselbe Regel).
+3. Die Lkw-Liste ist leer, mit w = 0 (ohne Lkw sind die vier Kennzahlen 0, die Mittel ohne Wert).
+4. Die Lkw-Liste ist leer, mit w > 0 und nichtleerer Ausfallliste (insbesondere crane_down = 0).
+5. Ein Lkw hat arrival = 0 (Untergrenze arrival).
+6. Die erste Ankunft liegt nach 0 (mean_in_system und makespan zählen ab 0).
+7. Ein Lkw hat gate = 1 (Mindestdauer, kein Folgeereignis zum selben Zeitpunkt).
+8. Ein Lkw hat crane = 1 (dieselbe Regel).
+9. Ein Ausfall mit uptime = 1 tritt ein (Untergrenze uptime).
+10. Ein Ausfall mit repair = 1 tritt ein (Untergrenze repair).
+Gate-Schlange und Spurvergabe
+11. Ein eiliger Lkw bekommt eine Spur, während ein früher angekommener normaler weiter wartet (Eilige vor Normalen).
+12. Ein eiliger und ein normaler Lkw mit gleicher Ankunft konkurrieren, der eilige hat die größere Nummer (Klasse vor Nummer).
+13. Zwei wartende Eilige mit verschiedener Ankunft konkurrieren um eine Spur (innerhalb der Klasse nach Ankunft).
+14. Zwei wartende Normale mit verschiedener Ankunft konkurrieren um eine Spur (dieselbe Regel).
+15. Zwei Eilige mit gleicher Ankunft konkurrieren um weniger Spuren, als Anwärter da sind (kleinere Nummer).
+16. Zwei Normale mit gleicher Ankunft konkurrieren ebenso (kleinere Nummer).
+17. Ein eiliger Lkw kommt an, während alle Spuren Normale abfertigen, und muss warten (keine Unterbrechung).
+18. Zu einem Zeitpunkt werden mindestens zwei freie Spuren an mindestens zwei Lkw vergeben (erster an der Reihe bekommt die kleinste Nummer).
+19. Wie 18, aber die Reihenfolge in der Schlange weicht wegen der Eiligkeit von der Nummernfolge ab (Regel 1).
+20. Mindestens zwei Spuren sind frei, aber weniger Lkw warten als Spuren frei sind (kleinste freie Nummern zuerst).
+21. Bei einer Vergabe sind die freien Spurnummern nicht lückenlos ab 0, etwa Spur 0 belegt und eine höhere frei (kleinste freie Spur).
+22. Ein Lkw bekommt eine freie Spur, während mindestens eine andere Spur blockiert ist (gemeinsame Schlange, Blockade nur der eigenen Spur).
+23. Ein Lkw wartet in der Schlange, während alle Spuren blockiert sind (Blockade hält die Spur).
+24. Ein Lkw wartet, obwohl der Puffer noch frei ist, weil alle Spuren abfertigen (gate_start > arrival ohne Blockade).
+Nach dem Gate
+25. Bei K = 0 geht ein Lkw am Gate-Ende direkt an den freien Kran (Regel 2, "auch bei K = 0").
+26. Bei K >= 1 geht ein Lkw direkt an den freien Kran bei leerem Puffer (Regel 2).
+27. Der Kran arbeitet, ein Pufferplatz ist frei, und der Lkw geht in den Puffer (sonst freier Platz).
+28. Ein Lkw belegt den letzten freien Platz, K >= 1 (Grenze K).
+29. Bei K >= 1 sind alle Plätze belegt, und ein Lkw blockiert (Blockierregel).
+30. Bei K = 0 ist der Kran nicht frei, und ein Lkw blockiert (Blockierregel).
+31. Ein Gate-Ende fällt in eine laufende Reparatur, und der Lkw geht in den Puffer (Kran bleibt belegt).
+32. Ein Gate-Ende fällt in eine laufende Reparatur, und der Lkw blockiert (dieselbe Regel).
+Kran, Puffer, Nachrücken
+33. Im Puffer stehen mindestens zwei Lkw in einer Reihenfolge, die von ihrer Nummernfolge abweicht, und werden bedient (Reihenfolge des Gate-Verlassens).
+34. Im Puffer wartet ein eiliger Lkw hinter einem normalen, während der Kran frei wird (kein Vorrang am Kran).
+35. Der Kran wird fertig, der Puffer ist nicht leer, niemand ist blockiert (vordersten nehmen).
+36. Der Kran wird fertig, Puffer leer und niemand blockiert, danach Leerlauf (Regel 3, Rand).
+37. Bei K >= 1 wird der Kran fertig, während jemand blockiert ist: Der Blockierte rückt hinten in den Puffer nach.
+38. Wie 37 mit K >= 2, sodass beim Nachrücken noch andere Lkw vor ihm im Puffer stehen ("hinten anstellen").
+39. Bei K = 0 wird der Kran fertig, und ein Blockierter geht direkt an den Kran.
+40. Mindestens zwei Lkw mit verschiedenem Blockierbeginn sind blockiert, einer rückt nach, und der früheste hat die höhere Spurnummer (Blockierbeginn vor Spur).
+41. Wie 40, der früheste Blockierte hat die größere Lkw-Nummer (Lkw-Nummer zählt nicht).
+42. Wie 40, der früheste ist normal und ein später Blockierter eilig (Eiligkeit zählt nicht).
+43. Zwei Lkw mit gleichem Blockierbeginn sind blockiert, und einer rückt nach (kleinere Spurnummer).
+44. Wie 43, die kleinere Spurnummer hat die größere Lkw-Nummer (nicht die Lkw-Nummer).
+45. Wie 43, nur der Lkw in der höheren Spur ist eilig (nicht die Eiligkeit).
+46. Mindestens zwei Lkw sind blockiert, wenn der Kran fertig wird, und mindestens einer bleibt blockiert (je Kranende rückt nur einer nach, K = 0 und K >= 1 je einmal).
+Gleichzeitige Ereignisse
+47. Kranende und Gate-Ende fallen zusammen, Puffer leer, niemand blockiert: Der Gate-Lkw geht direkt an den Kran (Rang 0 vor Rang 1).
+48. Kranende und Gate-Ende fallen zusammen, K >= 1, Puffer vorher voll, niemand blockiert: Der Gate-Lkw bekommt den eben freien Platz (Rang 0 vor Rang 1).
+49. Kranende und Gate-Ende fallen zusammen, K >= 1, Puffer voll und jemand blockiert: Der Blockierte bekommt den Platz, der neue blockiert (Rang 0 samt Nachrücken zuerst).
+50. Wie 49 mit K = 0: Der Blockierte geht an den Kran, der neue blockiert.
+51. Kranende und Gate-Ende fallen zusammen, danach steht noch mindestens ein Lkw vor dem neuen im Puffer (FIFO bei Gleichzeitigkeit).
+52. Zur Zeit t rückt ein Blockierter in den Puffer nach, und ein anderer Lkw aus einer Spur mit kleinerer Nummer endet zu t und geht ebenfalls in den Puffer, was wegen 49 dessen Blockade bedeutet; entscheidbar: Nachrücken zu t und Gate-Ende zu t in kleinerer Spur (Rang geht vor Spurnummer).
+53. Zwei Gate-Enden zur selben Zeit bei freiem Kran: Einer geht an den Kran, der andere in Puffer oder Blockade (Spurreihenfolge).
+54. Zwei Gate-Enden zur selben Zeit, beide in den Puffer, die Spurreihenfolge widerspricht der Nummernfolge (Behandlung nach Spur, Kranfolge danach).
+55. Zwei Gate-Enden zur selben Zeit bei genau einem freien Pufferplatz (kleinere Spur bekommt ihn, die andere blockiert).
+56. Wie 54 oder 55, wobei nur der Lkw in der höheren Spur eilig ist (keine Eiligkeit bei der Behandlung).
+57. Eine Spur endet zu t, während ein eiliger Lkw zu t ankommt und ein früherer normaler wartet: Der eilige bekommt die Spur (Vergabe erst nach Rang 2).
+58. Eine Spur wird zu t frei, die Schlange ist sonst leer, und eine Ankunft zu t beginnt sofort (Vergabe nach Rang 2).
+59. Eine Spur wird zu t durch Nachrücken (Rang 0) frei, und ein zu t Ankommender mit Vorrang bekommt sie (Vergabe erst am Ende).
+60. Zu t wird eine höhere Spur durch Nachrücken und eine niedrigere durch Gate-Ende frei, bei mindestens einem wartenden Lkw (gemeinsame Vergabe nach kleinster Spur).
+61. Zu t endet eine Abfertigung mit Blockade, und gleichzeitig kommt ein Lkw an, ohne dass eine Spur frei ist (blockierte Spur ist nicht frei).
+62. Kranende, Gate-Ende und Ankunft fallen auf denselben Zeitpunkt (volle Rangfolge).
+63. Ein Gate-Ende fällt genau auf den Ausfallzeitpunkt mitten in einer Arbeit (Ausfall ist kein Ereignis, Kran belegt).
+64. Ein Gate-Ende fällt genau auf das Ende einer Reparatur (Reparaturende ist kein Ereignis, Kran belegt).
+Ausfälle
+65. Die Ausfallliste ist leer, und es gibt Lkw (kein Ausfall).
+66. Die Ausfalluhr summiert sich über mindestens zwei Lkw, und der Ausfall trifft den späteren (Zählung der Arbeitszeit).
+67. Zwischen zwei Arbeiten innerhalb derselben uptime liegt Leerlauf, und der Ausfall tritt danach ein (Uhr steht im Leerlauf).
+68. Eine Arbeit wird mittendrin unterbrochen und nach der Reparatur fortgesetzt (Fortsetzung).
+69. Mindestens zwei Ausfälle treffen denselben Lkw (Listenfolge, Zählung ab Ende der vorigen Reparatur).
+70. Ein zweiter Ausfall tritt bei einem späteren Lkw ein (Neuzählung ab Reparaturende, auch über Lkw hinweg).
+71. Restarbeit ist um genau 1 kleiner als die Zeit bis zum Ausfall (fertig ohne Ausfall, Rest 1 bleibt).
+72. Restarbeit ist um genau 1 größer als die Zeit bis zum Ausfall (Ausfall kurz vor Ende).
+73. Restarbeit gleich Zeit bis zum Ausfall, nächster Kranbeginn zur selben Zeit mit einem Lkw aus dem Puffer (Gleichheitsregel).
+74. Gleichheit wie 73, bei K = 0 beginnt sofort ein bis dahin Blockierter (Gleichheitsregel mit Nachrücken).
+75. Gleichheit, Kran danach frei, und ein Gate-Ende zur selben Zeit beginnt mit der Reparatur (Gleichheitsregel, Rang 1).
+76. Gleichheit, und der nächste Kranbeginn liegt erst nach Leerlauf (Reparatur ab diesem Beginn, nicht früher).
+77. Gleichheit beim letzten bedienten Lkw bei noch offenem Listeneintrag (Ausfall tritt nicht ein, zählt nicht in crane_down und crane_end).
+78. Gleichheit tritt erst nach einer Unterbrechung desselben Lkw ein (Restarbeit, nicht ganze crane-Dauer).
+79. Während der aufgeschobenen Reparatur (ab crane_start, vor Arbeitsbeginn) oder genau zu deren Beginn endet eine weitere Gate-Abfertigung (Kran belegt).
+80. Nach einem aufgeschobenen Ausfall tritt noch ein weiterer ein (Zählung ab Ende dieser Reparatur).
+81. Die Ausfallliste wird aufgebraucht, und danach wird noch weitergearbeitet (kein Ausfall mehr).
+82. Am Laufende sind bei nichtleerer Lkw-Liste Ausfalleinträge unbenutzt, darunter auch ein Lauf ganz ohne eingetretenen Ausfall (crane_down nur für eingetretene).
+Ausgabe und Kennzahlen
+83. Ein Lauf ohne jede Blockade (gate_leave = gate_end, blocked_share = 0).
+84. Mindestens zwei Spuren sammeln Blockierzeit, auch zeitlich überlappend (Summe geteilt durch lanes x makespan).
+85. Mindestens eine Spur bleibt im ganzen Lauf ungenutzt (Nenner verwendet lanes).
+86. Das größte crane_end gehört nicht dem Lkw mit der höchsten Nummer (makespan ist das Maximum).
+87. Nach der letzten Ankunft warten noch Lkw in Schlange, Gate-Spur oder Puffer (Lauf endet erst nach allen).
+88. w = 0 bei nichtleerer Liste (Mittel über alle).
+89. 0 < w < Anzahl der Lkw (Mittel nur über Nummern ab w).
+90. w = Anzahl - 1 (genau ein Lkw im Mittel).
+91. w = Anzahl > 0 (Gleichheitsfall: Mittel ohne Wert, übrige Kennzahlen normal).
+92. w > Anzahl > 0 (Mittel ohne Wert).
+93. w > 0, und ein Lkw mit Nummer < w bekommt seine Spur später als ein Lkw mit Nummer >= w (Auswahl nach Nummer, nicht nach Bedienfolge).
+94. w > 0, und ein ausgeschlossener Lkw trägt Blockierzeit bei (w wirkt nicht auf blocked_share).
+95. w > 0, und während der Kranzeit eines ausgeschlossenen Lkw liegt eine Reparatur (w wirkt nicht auf crane_down).
+96. w > 0, und ein ausgeschlossener Lkw hat das größte crane_end (w wirkt nicht auf makespan; mean_in_system über alle).

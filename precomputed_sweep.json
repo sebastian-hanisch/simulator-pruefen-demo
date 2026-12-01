@@ -1,0 +1,1235 @@
+{
+ "frequenz_seed": 100,
+ "haeufigkeit": {
+  "fein": {
+   "eingaben": 2000,
+   "mit_ausfaellen": {
+    "kuerzer": 284,
+    "puffer": 0
+   },
+   "mit_liste": 1468,
+   "ohne_ausfaelle": {
+    "kuerzer": 0,
+    "puffer": 0
+   }
+  },
+  "minuten": {
+   "eingaben": 2000,
+   "mit_ausfaellen": {
+    "kuerzer": 135,
+    "puffer": 0
+   },
+   "mit_liste": 1468,
+   "ohne_ausfaelle": {
+    "kuerzer": 0,
+    "puffer": 0
+   }
+  }
+ },
+ "matrix": {
+  "fehler": {
+   "f01": {
+    "kurz": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 92
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 1,
+      "spur:fein": 0,
+      "spur:minuten": 2,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 1,
+      "spur:fein": 0,
+      "spur:minuten": 2,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f02": {
+    "kurz": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 2,
+      "plaus:fein": 0,
+      "plaus:minuten": 0,
+      "regeln:fein": 0,
+      "regeln:minuten": 0,
+      "spur:fein": 0,
+      "spur:minuten": 0,
+      "zweit:fein": 0,
+      "zweit:minuten": 0
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 116,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f03": {
+    "kurz": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 148
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 2,
+      "spur:fein": 0,
+      "spur:minuten": 2,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 146
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 1
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 2,
+      "spur:fein": 0,
+      "spur:minuten": 2,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f04": {
+    "kurz": {
+     "abweichend": {
+      "fein": 74,
+      "minuten": 77
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 75,
+      "minuten": 77
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f05": {
+    "kurz": {
+     "abweichend": {
+      "fein": 121,
+      "minuten": 124
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 4
+     },
+     "zellen": {
+      "bez:fein": 2,
+      "bez:minuten": 2,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 124,
+      "minuten": 129
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 4
+     },
+     "zellen": {
+      "bez:fein": 2,
+      "bez:minuten": 2,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f06": {
+    "kurz": {
+     "abweichend": {
+      "fein": 32,
+      "minuten": 26
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 32,
+      "minuten": 26
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f07": {
+    "kurz": {
+     "abweichend": {
+      "fein": 116,
+      "minuten": 88
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 116,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f08": {
+    "kurz": {
+     "abweichend": {
+      "fein": 44,
+      "minuten": 44
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 44,
+      "minuten": 44
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f09": {
+    "kurz": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 101
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 2,
+      "spur:fein": 0,
+      "spur:minuten": 1,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 98
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 2,
+      "spur:fein": 0,
+      "spur:minuten": 1,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f10": {
+    "kurz": {
+     "abweichend": {
+      "fein": 112,
+      "minuten": 112
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 112,
+      "minuten": 113
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f11": {
+    "kurz": {
+     "abweichend": {
+      "fein": 107,
+      "minuten": 115
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 2,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 116,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 2,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f12": {
+    "kurz": {
+     "abweichend": {
+      "fein": 64,
+      "minuten": 63
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 64,
+      "minuten": 63
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f13": {
+    "kurz": {
+     "abweichend": {
+      "fein": 68,
+      "minuten": 68
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 2,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 68,
+      "minuten": 69
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 2,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f14": {
+    "kurz": {
+     "abweichend": {
+      "fein": 150,
+      "minuten": 105
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 150,
+      "minuten": 105
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f15": {
+    "kurz": {
+     "abweichend": {
+      "fein": 11,
+      "minuten": 5
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 65,
+      "minuten": 46
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f16": {
+    "kurz": {
+     "abweichend": {
+      "fein": 90,
+      "minuten": 71
+     },
+     "nur_spur": {
+      "fein": 90,
+      "minuten": 8
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 2,
+      "regeln:minuten": 2,
+      "spur:fein": 1,
+      "spur:minuten": 1,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 86,
+      "minuten": 70
+     },
+     "nur_spur": {
+      "fein": 86,
+      "minuten": 9
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 2,
+      "regeln:minuten": 2,
+      "spur:fein": 1,
+      "spur:minuten": 1,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f17": {
+    "kurz": {
+     "abweichend": {
+      "fein": 109,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 116,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f18": {
+    "kurz": {
+     "abweichend": {
+      "fein": 112,
+      "minuten": 112
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 112,
+      "minuten": 113
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 2,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f19": {
+    "kurz": {
+     "abweichend": {
+      "fein": 33,
+      "minuten": 40
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 33,
+      "minuten": 40
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f20": {
+    "kurz": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 92
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 1,
+      "spur:fein": 0,
+      "spur:minuten": 2,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 1,
+      "regeln:fein": 0,
+      "regeln:minuten": 1,
+      "spur:fein": 0,
+      "spur:minuten": 2,
+      "zweit:fein": 0,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f21": {
+    "kurz": {
+     "abweichend": {
+      "fein": 64,
+      "minuten": 64
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 64,
+      "minuten": 64
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f22": {
+    "kurz": {
+     "abweichend": {
+      "fein": 116,
+      "minuten": 116
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 0,
+      "bez:minuten": 0,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 0,
+      "plaus:minuten": 0,
+      "regeln:fein": 0,
+      "regeln:minuten": 0,
+      "spur:fein": 0,
+      "spur:minuten": 0,
+      "zweit:fein": 0,
+      "zweit:minuten": 0
+     }
+    }
+   },
+   "f23": {
+    "kurz": {
+     "abweichend": {
+      "fein": 150,
+      "minuten": 150
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 150,
+      "minuten": 150
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 1,
+      "hand": 2,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 1,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   },
+   "f24": {
+    "kurz": {
+     "abweichend": {
+      "fein": 62,
+      "minuten": 73
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    },
+    "voll": {
+     "abweichend": {
+      "fein": 66,
+      "minuten": 75
+     },
+     "nur_spur": {
+      "fein": 0,
+      "minuten": 0
+     },
+     "zellen": {
+      "bez:fein": 1,
+      "bez:minuten": 1,
+      "formel": 0,
+      "hand": 0,
+      "plaus:fein": 1,
+      "plaus:minuten": 1,
+      "regeln:fein": 1,
+      "regeln:minuten": 2,
+      "spur:fein": 2,
+      "spur:minuten": 2,
+      "zweit:fein": 2,
+      "zweit:minuten": 2
+     }
+    }
+   }
+  },
+  "seed": 7,
+  "zahl": 150
+ }
+}

@@ -1,0 +1,622 @@
+{
+ "zeiten_sekunden": {
+  "fein:150": {
+   "situationen": 0.07,
+   "hand": 0.0,
+   "spur": 0.22,
+   "regeln": 0.15,
+   "bez": 0.64,
+   "zweit": 0.34,
+   "plaus": 0.07
+  },
+  "minuten:150": {
+   "situationen": 0.06,
+   "hand": 0.0,
+   "spur": 0.21,
+   "regeln": 0.18,
+   "bez": 0.59,
+   "zweit": 0.3,
+   "plaus": 0.06
+  },
+  "fein:500": {
+   "situationen": 0.24,
+   "hand": 0.0,
+   "spur": 0.7,
+   "regeln": 0.56,
+   "bez": 2.28,
+   "zweit": 1.16,
+   "plaus": 0.2
+  },
+  "minuten:500": {
+   "situationen": 0.21,
+   "hand": 0.0,
+   "spur": 0.7,
+   "regeln": 0.59,
+   "bez": 1.97,
+   "zweit": 0.99,
+   "plaus": 0.21
+  },
+  "formel": 3.05
+ },
+ "seed": 7,
+ "grundzahlen": {
+  "hand": {
+   "nie": [
+    "S03",
+    "S04",
+    "S06",
+    "S07",
+    "S10",
+    "S13",
+    "S14",
+    "S16",
+    "S17",
+    "S18",
+    "S19"
+   ],
+   "zaehlung": {
+    "S01": 1,
+    "S02": 1,
+    "S03": 0,
+    "S04": 0,
+    "S05": 1,
+    "S06": 0,
+    "S07": 0,
+    "S08": 1,
+    "S09": 1,
+    "S10": 0,
+    "S11": 1,
+    "S12": 1,
+    "S13": 0,
+    "S14": 0,
+    "S15": 1,
+    "S16": 0,
+    "S17": 0,
+    "S18": 0,
+    "S19": 0
+   },
+   "mit_liste": 1
+  },
+  "fein:voll": {
+   "nie": [
+    "S06",
+    "S07",
+    "S08",
+    "S14",
+    "S16"
+   ],
+   "zaehlung": {
+    "S01": 44,
+    "S02": 68,
+    "S03": 76,
+    "S04": 66,
+    "S05": 44,
+    "S06": 0,
+    "S07": 0,
+    "S08": 0,
+    "S09": 103,
+    "S10": 124,
+    "S11": 150,
+    "S12": 116,
+    "S13": 65,
+    "S14": 0,
+    "S15": 116,
+    "S16": 0,
+    "S17": 79,
+    "S18": 64,
+    "S19": 64
+   },
+   "mit_liste": 116
+  },
+  "fein:kurz": {
+   "nie": [
+    "S06",
+    "S07",
+    "S08",
+    "S14"
+   ],
+   "zaehlung": {
+    "S01": 44,
+    "S02": 68,
+    "S03": 76,
+    "S04": 62,
+    "S05": 44,
+    "S06": 0,
+    "S07": 0,
+    "S08": 0,
+    "S09": 103,
+    "S10": 121,
+    "S11": 150,
+    "S12": 116,
+    "S13": 11,
+    "S14": 0,
+    "S15": 116,
+    "S16": 116,
+    "S17": 79,
+    "S18": 64,
+    "S19": 64
+   },
+   "mit_liste": 116
+  },
+  "minuten:voll": {
+   "nie": [
+    "S16"
+   ],
+   "zaehlung": {
+    "S01": 44,
+    "S02": 69,
+    "S03": 77,
+    "S04": 75,
+    "S05": 44,
+    "S06": 103,
+    "S07": 150,
+    "S08": 150,
+    "S09": 103,
+    "S10": 129,
+    "S11": 149,
+    "S12": 116,
+    "S13": 46,
+    "S14": 116,
+    "S15": 116,
+    "S16": 0,
+    "S17": 79,
+    "S18": 63,
+    "S19": 64
+   },
+   "mit_liste": 116
+  },
+  "minuten:kurz": {
+   "nie": [],
+   "zaehlung": {
+    "S01": 44,
+    "S02": 68,
+    "S03": 77,
+    "S04": 73,
+    "S05": 44,
+    "S06": 103,
+    "S07": 150,
+    "S08": 150,
+    "S09": 103,
+    "S10": 124,
+    "S11": 149,
+    "S12": 116,
+    "S13": 5,
+    "S14": 92,
+    "S15": 116,
+    "S16": 116,
+    "S17": 79,
+    "S18": 63,
+    "S19": 64
+   },
+   "mit_liste": 116
+  },
+  "lesart:A:fein:voll": {
+   "abweichend": 0,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 0,
+   "zweit_erste": null,
+   "regeln_in_abweichenden": 0,
+   "regeln_sonst": 0
+  },
+  "lesart:A:fein:kurz": {
+   "abweichend": 0,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 0,
+   "zweit_erste": null,
+   "regeln_in_abweichenden": 0,
+   "regeln_sonst": 0
+  },
+  "lesart:A:minuten:voll": {
+   "abweichend": 67,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 67,
+   "zweit_erste": 4,
+   "regeln_in_abweichenden": 67,
+   "regeln_sonst": 0
+  },
+  "lesart:A:minuten:kurz": {
+   "abweichend": 65,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 65,
+   "zweit_erste": 4,
+   "regeln_in_abweichenden": 65,
+   "regeln_sonst": 0
+  },
+  "lesart:B:fein:voll": {
+   "abweichend": 0,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 0,
+   "zweit_erste": null,
+   "regeln_in_abweichenden": 0,
+   "regeln_sonst": 0
+  },
+  "lesart:B:fein:kurz": {
+   "abweichend": 0,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 0,
+   "zweit_erste": null,
+   "regeln_in_abweichenden": 0,
+   "regeln_sonst": 0
+  },
+  "lesart:B:minuten:voll": {
+   "abweichend": 26,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 26,
+   "zweit_erste": 10,
+   "regeln_in_abweichenden": 26,
+   "regeln_sonst": 0
+  },
+  "lesart:B:minuten:kurz": {
+   "abweichend": 26,
+   "alt_gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "plaus": 0
+   },
+   "zweit_gemeldet": 26,
+   "zweit_erste": 10,
+   "regeln_in_abweichenden": 26,
+   "regeln_sonst": 0
+  },
+  "arbeit_und_liste": {
+   "fein": [
+    136.662946,
+    633.7544389999999
+   ],
+   "minuten": [
+    139.0,
+    375.0
+   ]
+  }
+ },
+ "kriterien": {
+  "Alles grün": "alle gewählten Prüfungen bestanden und genau 14 von 19 Situationen",
+  "Nur die Handfälle": "bestanden und höchstens 10 von 19 Situationen",
+  "Ganze Minuten": "bestanden und 18 von 19 Situationen",
+  "Kurze Ausfallliste": "„Liste aufgebraucht“ in mehr als der Hälfte der Eingaben, weiterhin bestanden",
+  "Zwei Lesarten": "mindestens 10 abweichende Eingaben, Spurprüfer 0 Meldungen, zweite Umsetzung meldet",
+  "Zwei Lesarten, feine Zeiten": "0 abweichende Eingaben, alle gewählten Prüfungen bestanden",
+  "Eingebaut: gesehen, nicht bemerkt": "mindestens 10 abweichende Eingaben, Spurprüfer 0 Meldungen",
+  "Eingebaut: nie erreicht": "volle Liste 0 abweichende Eingaben, 2 Einträge mindestens die Hälfte"
+ },
+ "presets": {
+  "Alles grün": {
+   "eingaben": 150,
+   "vorkommend": 14,
+   "gruen": true,
+   "abweichend": 0,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 0,
+    "plaus": 0
+   },
+   "erfuellt": true
+  },
+  "Nur die Handfälle": {
+   "eingaben": 4,
+   "vorkommend": 8,
+   "gruen": true,
+   "abweichend": 0,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 0,
+    "plaus": 0
+   },
+   "erfuellt": true
+  },
+  "Ganze Minuten": {
+   "eingaben": 150,
+   "vorkommend": 18,
+   "gruen": true,
+   "abweichend": 0,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 0,
+    "plaus": 0
+   },
+   "erfuellt": true
+  },
+  "Kurze Ausfallliste": {
+   "eingaben": 150,
+   "vorkommend": 19,
+   "gruen": true,
+   "abweichend": 0,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 0,
+    "plaus": 0
+   },
+   "aufgebraucht": 116,
+   "erfuellt": true
+  },
+  "Zwei Lesarten": {
+   "eingaben": 150,
+   "vorkommend": 18,
+   "gruen": false,
+   "abweichend": 67,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 67,
+    "plaus": 0
+   },
+   "erfuellt": true
+  },
+  "Zwei Lesarten, feine Zeiten": {
+   "eingaben": 150,
+   "vorkommend": 14,
+   "gruen": true,
+   "abweichend": 0,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 0,
+    "plaus": 0
+   },
+   "erfuellt": true
+  },
+  "Eingebaut: gesehen, nicht bemerkt": {
+   "eingaben": 150,
+   "vorkommend": 18,
+   "gruen": false,
+   "abweichend": 98,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 98,
+    "plaus": 0
+   },
+   "erfuellt": true
+  },
+  "Eingebaut: nie erreicht": {
+   "eingaben": 150,
+   "vorkommend": 18,
+   "gruen": true,
+   "abweichend": 0,
+   "gemeldet": {
+    "hand": 0,
+    "spur": 0,
+    "bez": 0,
+    "zweit": 0,
+    "plaus": 0
+   },
+   "abweichend_kurz": 116,
+   "erfuellt": true
+  }
+ },
+ "formeln": [
+  {
+   "schluessel": "mmc",
+   "name": "M/M/3: Wartezeit am Gate",
+   "formel": 1.5813714443851428,
+   "mittel": 1.5755626702962964,
+   "fehler": 0.04985602914444052,
+   "im_band": true
+  },
+  {
+   "schluessel": "eilig",
+   "name": "Cobham: Wartezeit der Eiligen",
+   "formel": 0.8860759493670886,
+   "mittel": 0.8809489470539121,
+   "fehler": 0.017737517610986922,
+   "im_band": true
+  },
+  {
+   "schluessel": "normal",
+   "name": "Cobham: Wartezeit der Normalen",
+   "formel": 2.953586497890295,
+   "mittel": 2.926144710858994,
+   "fehler": 0.12080812398554978,
+   "im_band": true
+  },
+  {
+   "schluessel": "mg1",
+   "name": "Kran mit Ausfällen als M/G/1: Verweilzeit",
+   "formel": 10.285714285714285,
+   "mittel": 10.514575093398147,
+   "fehler": 0.40539243838713285,
+   "im_band": true
+  },
+  {
+   "schluessel": "tandem",
+   "name": "Tandem: Verweilzeit am Kran",
+   "formel": 3.333333333333333,
+   "mittel": 3.3580502233888887,
+   "fehler": 0.03092487398562682,
+   "im_band": true
+  },
+  {
+   "schluessel": "takt",
+   "name": "Kein Puffer, volle Quelle: Takt",
+   "formel": 1.8403361344537816,
+   "mittel": 1.8345130088666668,
+   "fehler": 0.008311156408448376,
+   "im_band": true
+  }
+ ],
+ "i9_gegenueberstellung": {
+  "ausgaben": 16200,
+  "verschieden": 0,
+  "programme": 27
+ },
+ "vergleichs_seeds": [
+  200,
+  299
+ ],
+ "presets_erfuellt_von": {
+  "Alles grün": {
+   "erfuellt": 98,
+   "seeds": 100
+  },
+  "Nur die Handfälle": {
+   "erfuellt": 100,
+   "seeds": 100
+  },
+  "Ganze Minuten": {
+   "erfuellt": 100,
+   "seeds": 100
+  },
+  "Kurze Ausfallliste": {
+   "erfuellt": 100,
+   "seeds": 100
+  },
+  "Zwei Lesarten": {
+   "erfuellt": 100,
+   "seeds": 100
+  },
+  "Zwei Lesarten, feine Zeiten": {
+   "erfuellt": 100,
+   "seeds": 100
+  },
+  "Eingebaut: gesehen, nicht bemerkt": {
+   "erfuellt": 100,
+   "seeds": 100
+  },
+  "Eingebaut: nie erreicht": {
+   "erfuellt": 100,
+   "seeds": 100
+  }
+ },
+ "presets_spannen": {
+  "Alles grün": {
+   "vorkommend": [
+    14,
+    15
+   ],
+   "abweichend": [
+    0,
+    0
+   ]
+  },
+  "Nur die Handfälle": {
+   "vorkommend": [
+    8,
+    8
+   ],
+   "abweichend": [
+    0,
+    0
+   ]
+  },
+  "Ganze Minuten": {
+   "vorkommend": [
+    18,
+    18
+   ],
+   "abweichend": [
+    0,
+    0
+   ]
+  },
+  "Kurze Ausfallliste": {
+   "vorkommend": [
+    18,
+    19
+   ],
+   "abweichend": [
+    0,
+    0
+   ],
+   "aufgebraucht": [
+    102,
+    128
+   ]
+  },
+  "Zwei Lesarten": {
+   "vorkommend": [
+    18,
+    18
+   ],
+   "abweichend": [
+    52,
+    79
+   ]
+  },
+  "Zwei Lesarten, feine Zeiten": {
+   "vorkommend": [
+    14,
+    15
+   ],
+   "abweichend": [
+    0,
+    0
+   ]
+  },
+  "Eingebaut: gesehen, nicht bemerkt": {
+   "vorkommend": [
+    18,
+    18
+   ],
+   "abweichend": [
+    79,
+    117
+   ]
+  },
+  "Eingebaut: nie erreicht": {
+   "vorkommend": [
+    18,
+    18
+   ],
+   "abweichend": [
+    0,
+    0
+   ],
+   "abweichend_kurz": [
+    102,
+    128
+   ]
+  }
+ },
+ "formel_fehlalarme": {
+  "seeds": 20,
+  "mit_meldung": 0,
+  "meldungen": 0
+ }
+}
