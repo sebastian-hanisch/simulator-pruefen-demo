@@ -55,7 +55,7 @@ def test_zelle_drei_zustaende():
     familie = G.familie("minuten", 30, 7)
     # gleiches Programm: nie erreicht
     assert E.zelle(M.REFERENZ, "spur", familie, ref, 7) == E.NICHT_ERREICHT
-    # nur die Spurnummer anders: der Spurprüfer sieht es, meldet nicht
+    # nur die Spurnummer anders: der Ablaufprüfer sieht es, meldet nicht
     assert E.zelle(E.regeln_von(fehler="f16"), "spur", familie, ref, 7) == E.GESEHEN
     assert E.zelle(E.regeln_von(fehler="f16"), "zweit", familie, ref, 7) == E.BEMERKT
 

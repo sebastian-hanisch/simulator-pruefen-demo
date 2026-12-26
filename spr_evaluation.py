@@ -180,7 +180,7 @@ def verlauf(daten: Familiendaten) -> list:
 
 
 def listenvergleich(zahl: int, seed: int) -> list:
-    """Je Eingabeart und Listenlänge: wie oft die Liste aufgebraucht wird und was der Spurprüfer an der Referenz meldet."""
+    """Je Eingabeart und Listenlänge: wie oft die Liste aufgebraucht wird und was der Ablaufprüfer an der Referenz meldet."""
     zeilen = []
     for art in C.ART_WAHL:
         for liste in ("voll", "kurz"):
@@ -350,7 +350,7 @@ def luecke_ausgaben() -> tuple:
 
 
 def luecke_befund() -> dict:
-    """Was die alte und die neue Fassung des Spurprüfers und die Spurnummern-Regeln zu beiden Ausgaben sagen."""
+    """Was die alte und die neue Fassung des Ablaufprüfers und die Spurnummern-Regeln zu beiden Ausgaben sagen."""
     richtig, falsch = luecke_ausgaben()
     alt = tuple((k, n, s, P.inv_nur_blockierte_untereinander if k == "I9" else f) for k, n, s, f in P.INVARIANTEN)
     aus = {}
@@ -412,7 +412,7 @@ def beispiel_eingabe(trucks, cfg=None, failures=None, tick_min: float = 1e-6):
 
 
 def i9_ohne_folgen(programme: dict, familien: list) -> dict:
-    """Auf wie vielen Ausgaben meldet der Spurprüfer mit alter und neuer Fassung von I9 verschieden?"""
+    """Auf wie vielen Ausgaben meldet der Ablaufprüfer mit alter und neuer Fassung von I9 verschieden?"""
     alt = tuple((k, n, s, P.inv_nur_blockierte_untereinander if k == "I9" else f) for k, n, s, f in P.INVARIANTEN)
     ausgaben = verschieden = 0
     for regeln in programme.values():
@@ -502,7 +502,7 @@ def verdikt_lesart(abw_fein: int, abw_min: int, n: int, alt_gemeldet: list, zwei
     zweit = (f" Der Vergleich mit der zweiten Umsetzung meldet {anzahl(zweit_min, 'Eingabe', 'Eingaben')} in ganzen Minuten, weil "
              "ihr Autor an dieser Stelle wie die Referenz entschieden hat."
              ) if zweit_min else " Auch der Vergleich mit der zweiten Umsetzung meldet nichts."
-    text = abw + " Handfälle, Spurprüfer, Prüfbeziehungen und Plausibilität melden nichts." + zweit
+    text = abw + " Handfälle, Ablaufprüfer, Prüfbeziehungen und Plausibilität melden nichts." + zweit
     abweichend = abw_fein + abw_min
     if regeln_in == abweichend and regeln_sonst == 0:
         wo = "in der einen abweichenden Eingabe" if abweichend == 1 else f"in allen {abweichend} abweichenden Eingaben"
@@ -521,10 +521,10 @@ def verdikt_liste(zeilen: list) -> tuple[str, str]:
                       f"{kurz[a]['eingaben']}" for a in voll)
     text = f"Liste aufgebraucht und danach ein weiterer Kranbeginn, volle Liste → 2 Einträge: {teile}."
     if meldungen:
-        return "error", text + f" Der Spurprüfer meldet dabei am Referenzprogramm {anzahl(meldungen, 'Eingabe', 'Eingaben')}."
+        return "error", text + f" Der Ablaufprüfer meldet dabei am Referenzprogramm {anzahl(meldungen, 'Eingabe', 'Eingaben')}."
     if sum(z["aufgebraucht"] for z in voll.values()) == 0:
-        return "warning", text + " Mit voller Liste kam diese Regel nie zur Anwendung; der Spurprüfer war in allen vier Fällen grün."
-    return "info", text + " Der Spurprüfer war am Referenzprogramm in allen vier Fällen grün."
+        return "warning", text + " Mit voller Liste kam diese Regel nie zur Anwendung; der Ablaufprüfer war in allen vier Fällen grün."
+    return "info", text + " Der Ablaufprüfer war am Referenzprogramm in allen vier Fällen grün."
 
 
 def verdikt_beziehung(mit: dict, ohne: dict, eingaben: int) -> tuple[str, str]:

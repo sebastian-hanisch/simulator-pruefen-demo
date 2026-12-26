@@ -1,6 +1,6 @@
 """Die Prüfarten. Jede bekommt das geprüfte Programm als Funktion `(cfg, trucks, failures)` und liefert einen Befund.
 
-Handfälle, Spurprüfer, Formel-Spezialfälle, Prüfbeziehungen und Plausibilität sehen die Gate-Spur **nicht** an (Fassung 1 nannte sie
+Handfälle, Ablaufprüfer, Formel-Spezialfälle, Prüfbeziehungen und Plausibilität sehen die Gate-Spur **nicht** an (Fassung 1 nannte sie
 nicht in der Ausgabe). Auf die Spur schauen nur der Vergleich mit der zweiten Umsetzung und die drei Spurnummern-Regeln.
 Alle Zeiten sind ganze Ticks; verglichen wird ohne Toleranz. Nur die Formel-Spezialfälle vergleichen Mittel mit einer Bandbreite.
 """
@@ -67,7 +67,7 @@ def handfaelle(sim) -> Befund:
     return befund_aus([sicher(pruefe_handfall, sim, fall) for fall in G.HANDFAELLE])
 
 
-# ====================================================================== Spurprüfer: je Invariante eine Funktion
+# ====================================================================== Ablaufprüfer: je Invariante eine Funktion
 
 
 def zustaende(trucks, records) -> list:
@@ -695,7 +695,7 @@ def spezialfaelle(sim) -> Befund:
 PRUEFARTEN = {
     "hand": ("Handfälle", "4 von Hand gerechnete Eingaben mit allen erwarteten Zeiten",
              "alles, was in diesen 4 Eingaben nicht vorkommt; die Spurnummer"),
-    "spur": ("Spurprüfer", "11 Eigenschaften, die jede Ausgabe nach der Beschreibung haben muss; rechnet Ausfälle und Kennzahlen nach",
+    "spur": ("Ablaufprüfer", "11 Eigenschaften, die jede Ausgabe nach der Beschreibung haben muss; rechnet Ausfälle und Kennzahlen nach",
              "die Spurnummer; welcher von zwei zugleich am Gate fertigen Lkw zuerst weiterkommt"),
     "regeln": ("Spurnummern-Regeln", "3 Eigenschaften zur Spurnummer (brauchen die neue Ausgabe von Fassung 2)",
                "alles außer der Rolle der Spurnummer"),

@@ -35,6 +35,6 @@ ANNAHMEN_MARKDOWN = """\
   Überarbeitung war die Liste bekannt.
 * Die zweite Umsetzung ist nur in Aufbau und Entscheidungen unabhängig entstanden; die Anpassung an Fassung 2 geschah in Kenntnis des
   ersten Simulators.
-* Der Spurprüfer rechnet Ausfälle und Kennzahlen selbst nach und ist damit teilweise selbst eine zweite Rechnung.
+* Der Ablaufprüfer rechnet Ausfälle und Kennzahlen selbst nach und ist damit teilweise selbst eine zweite Rechnung.
 * „Abweichend“ heißt: anders als die Referenz dieser Seite. In der Praxis gibt es keine Referenz, von der man weiß, dass sie stimmt.
 """

@@ -89,7 +89,7 @@ def test_ausfallschwellen_und_grenzen():
 
 
 def nur_diese(kennung, e, aus):
-    assert P.pruefe_spur(e.cfg, e.trucks, e.failures, aus) is None, "Spurprüfer soll schweigen"
+    assert P.pruefe_spur(e.cfg, e.trucks, e.failures, aus) is None, "Ablaufprüfer soll schweigen"
     assert P.verletzte_invarianten(P.SPURREGELN, e.cfg, e.trucks, e.failures, aus) == [kennung]
 
 

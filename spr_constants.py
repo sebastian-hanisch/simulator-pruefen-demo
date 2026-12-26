@@ -73,7 +73,7 @@ PRESET_HELP = {
     "Kurze Ausfallliste": "Ganze Minuten, die Ausfallliste auf 2 Einträge gekürzt: Der Kran arbeitet nach der letzten Panne weiter.",
     "Zwei Lesarten": "Ganze Minuten, Lesart A einer offenen Stelle der ersten Beschreibung: Die Ausgabe ist anders.",
     "Zwei Lesarten, feine Zeiten": "Dieselbe Lesart A mit feinen Zeiten.",
-    "Eingebaut: gesehen, nicht bemerkt": "Eingebauter Fehler f09: Die Ausgabe ist in vielen Eingaben anders, der Spurprüfer bleibt grün.",
+    "Eingebaut: gesehen, nicht bemerkt": "Eingebauter Fehler f09: Die Ausgabe ist in vielen Eingaben anders, der Ablaufprüfer bleibt grün.",
     "Eingebaut: nie erreicht": "Eingebauter Fehler f22 mit voller Ausfallliste: Keine der 150 Eingaben erreicht die fehlerhafte "
                                "Regel.",
 }

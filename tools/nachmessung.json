@@ -310,9 +310,9 @@
   "Nur die Handfälle": "bestanden und höchstens 10 von 19 Situationen",
   "Ganze Minuten": "bestanden und 18 von 19 Situationen",
   "Kurze Ausfallliste": "„Liste aufgebraucht“ in mehr als der Hälfte der Eingaben, weiterhin bestanden",
-  "Zwei Lesarten": "mindestens 10 abweichende Eingaben, Spurprüfer 0 Meldungen, zweite Umsetzung meldet",
+  "Zwei Lesarten": "mindestens 10 abweichende Eingaben, Ablaufprüfer 0 Meldungen, zweite Umsetzung meldet",
   "Zwei Lesarten, feine Zeiten": "0 abweichende Eingaben, alle gewählten Prüfungen bestanden",
-  "Eingebaut: gesehen, nicht bemerkt": "mindestens 10 abweichende Eingaben, Spurprüfer 0 Meldungen",
+  "Eingebaut: gesehen, nicht bemerkt": "mindestens 10 abweichende Eingaben, Ablaufprüfer 0 Meldungen",
   "Eingebaut: nie erreicht": "volle Liste 0 abweichende Eingaben, 2 Einträge mindestens die Hälfte"
  },
  "presets": {

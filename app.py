@@ -49,7 +49,7 @@ st.set_page_config(page_title="Simulator prüfen – Sebastian Hanisch", layout=
 FENSTER_LKW = 8
 EXPERIMENT_GRENZE = 150                       # die Experimente zu Ausfallliste und Lesarten rechnen höchstens mit so vielen Eingaben
 SYMBOL = {E.NICHT_ERREICHT: "–", E.GESEHEN: "○", E.BEMERKT: "●"}
-SPALTENNAME = {"hand": "Handfälle", "spur": "Spurprüfer", "regeln": "Spurregeln", "formel": "Formeln", "bez": "Beziehungen",
+SPALTENNAME = {"hand": "Handfälle", "spur": "Ablaufprüfer", "regeln": "Spurregeln", "formel": "Formeln", "bez": "Beziehungen",
                "zweit": "2. Umsetzung", "plaus": "Plausibel"}
 ART_KURZ = {"fein": "feine Ticks", "minuten": "ganze Minuten"}
 ART_TITEL = {"fein": "Feine Ticks", "minuten": "Ganze Minuten"}
@@ -342,7 +342,7 @@ with st.spinner("Vergleiche volle und gekürzte Ausfallliste …"):
     listen, arbeit = _listen(n_exp, seed_exp)
 st.dataframe([{"Eingabeart": ART_KURZ[z["art"]], "Ausfallliste": C.LISTE_NAMEN[z["liste"]], "Eingaben": z["eingaben"],
                "mit Ausfallliste": z["mit_liste"], "Liste aufgebraucht, Kran arbeitet weiter": z["aufgebraucht"],
-               "Situationen nie": z["nie"], "Spurprüfer meldet am Referenzprogramm": z["spur_meldet"]} for z in listen],
+               "Situationen nie": z["nie"], "Ablaufprüfer meldet am Referenzprogramm": z["spur_meldet"]} for z in listen],
              hide_index=True, width="stretch")
 kind, text = E.verdikt_liste(listen)
 getattr(st, kind)(text)
@@ -400,7 +400,7 @@ if beispiel is not None:
                  hide_index=True, width="stretch")
 else:
     st.caption("In ganzen Minuten weicht diese Familie nicht ab.")
-st.markdown("**Neu in Fassung 2:** Die Ausgabe nennt die Gate-Spur, und der Spurprüfer bekommt drei Regeln dazu (als Prüfart "
+st.markdown("**Neu in Fassung 2:** Die Ausgabe nennt die Gate-Spur, und der Ablaufprüfer bekommt drei Regeln dazu (als Prüfart "
             "„Spurnummern-Regeln“ wählbar):")
 st.markdown("| Regel | Prüft | Satz der Beschreibung |\n|---|---|---|\n" + "\n".join(
     f"| {k} | {name} | {satz} |" for k, name, satz, _ in P.SPURREGELN))
@@ -492,17 +492,17 @@ if FEHLER is not None:
         f"""
 **Drei Fälle zum Nachsehen** (als Voreinstellung oder Fehlerwahl links):
 * **f09** (gleichzeitig fertige Spuren in der Reihenfolge des Einplanens): Mit ganzen Minuten ist die Ausgabe in
-  {mat['f09']['voll']['abweichend']['minuten']} von 150 Eingaben anders. Der Spurprüfer sieht diese Läufe und meldet nichts, denn
+  {mat['f09']['voll']['abweichend']['minuten']} von 150 Eingaben anders. Der Ablaufprüfer sieht diese Läufe und meldet nichts, denn
   keine seiner Eigenschaften sagt, **welche** von zwei gleichzeitig fertigen Spuren zuerst an die Reihe kommt. In den 150 Eingaben
   mit feinen Ticks wird der Fehler nicht erreicht.
 * **f16** (am längsten freie Spur zuerst): Bei feinen Ticks ändert er **nur die Spurnummer** ({mat['f16']['voll']['nur_spur']['fein']}
   von {mat['f16']['voll']['abweichend']['fein']} abweichenden Eingaben), die in Fassung 1 nicht zur Ausgabe gehörte. Mit ganzen Minuten
   ändern sich in den meisten abweichenden Eingaben auch Zeiten
   ({mat['f16']['voll']['abweichend']['minuten'] - mat['f16']['voll']['nur_spur']['minuten']} von
-  {mat['f16']['voll']['abweichend']['minuten']}). Der Spurprüfer meldet in beiden Fällen nichts: Er schaut nicht auf die Spur, und
+  {mat['f16']['voll']['abweichend']['minuten']}). Der Ablaufprüfer meldet in beiden Fällen nichts: Er schaut nicht auf die Spur, und
   auch die geänderten Zeiten erfüllen jede seiner Eigenschaften.
 * **f22** (die Ausfallliste beginnt von vorn): In den vorgerechneten Eingaben mit voller Liste **nie erreicht**, bei keiner Prüfart.
-  Mit 2 Einträgen weicht er in {mat['f22']['kurz']['abweichend']['minuten']} von 150 Eingaben ab (ganze Minuten), und der Spurprüfer
+  Mit 2 Einträgen weicht er in {mat['f22']['kurz']['abweichend']['minuten']} von 150 Eingaben ab (ganze Minuten), und der Ablaufprüfer
   meldet ihn.
 
 „Nicht erreicht“ und „erreicht, nicht bemerkt“ sind **verschiedene Gründe** für dasselbe grüne Ergebnis: Dort fehlt die Eingabe, hier
@@ -535,7 +535,7 @@ with zweit_tab:
     st.caption("Eine Meldung hier heißt nur: verschieden. In „Zwei Lesarten“ meldet der Vergleich, weil der zweite Entwickler an "
                "dieser Stelle wie die Referenz entschieden hat; hätte er anders gelesen, wäre die Meldung bei der Referenz gekommen.")
 with luecke_tab:
-    st.markdown("Die Eigenschaft I9 des Spurprüfers hieß zuerst: **Unter den blockierten Lkw** rückt der länger blockierte nicht "
+    st.markdown("Die Eigenschaft I9 des Ablaufprüfers hieß zuerst: **Unter den blockierten Lkw** rückt der länger blockierte nicht "
                 "später nach. Ein Gegenleser ohne die Fehlerliste fand von Hand eine falsche Ausgabe, die damit und mit allen anderen "
                 "Eigenschaften und den drei Spurregeln besteht: Ein gerade am Gate fertiger Lkw nimmt dem länger wartenden den Kran "
                 "weg. Er war nie blockiert, also wurde er nicht verglichen.")
@@ -547,16 +547,16 @@ with luecke_tab:
                  width="stretch")
     befund_l = E.luecke_befund()
     st.dataframe([{"Ausgabe": {"richtig": "richtig", "falsch": "vorgedrängt"}[k],
-                   "Spurprüfer, alte I9": "grün" if v["alt"] is None else v["alt"],
+                   "Ablaufprüfer, alte I9": "grün" if v["alt"] is None else v["alt"],
                    "Spurregeln R1 bis R3": "grün" if v["regeln"] is None else v["regeln"],
-                   "Spurprüfer, neue I9": "grün" if v["neu"] is None else v["neu"]} for k, v in befund_l.items()],
+                   "Ablaufprüfer, neue I9": "grün" if v["neu"] is None else v["neu"]} for k, v in befund_l.items()],
                  hide_index=True, width="stretch")
     st.markdown("Jetzt vergleicht I9 **alle** Lkw: Wer früher am Gate fertig war, kommt nicht später weg. In keiner der 16 200 "
                 "Ausgaben, mit denen die alte und die neue Fassung verglichen wurden (Referenz, beide Lesarten und die eingebauten "
-                "Fehler auf je 600 Eingaben), ändert sich dadurch, ob der Spurprüfer meldet. Die Lücke war also ohne Folgen für die "
+                "Fehler auf je 600 Eingaben), ändert sich dadurch, ob der Ablaufprüfer meldet. Die Lücke war also ohne Folgen für die "
                 "Zahlen dieser Seite, aber sie war da, und kein grünes Ergebnis hatte sie angezeigt.")
 with eigen_tab:
-    st.markdown("**Die 11 Eigenschaften des Spurprüfers**")
+    st.markdown("**Die 11 Eigenschaften des Ablaufprüfers**")
     st.markdown("| | Eigenschaft | Satz der Beschreibung |\n|---|---|---|\n" + "\n".join(
         f"| {k} | {name} | {satz} |" for k, name, satz, _ in P.INVARIANTEN))
     st.markdown("**Die 7 Prüfbeziehungen und ihre Voraussetzungen**")
@@ -611,7 +611,7 @@ $s_i$ (Gate-Beginn), $e_i = s_i + g_i$, $v_i$ (Spur frei), $b_i$ (Kranbeginn), $
     st.latex(r"f_i - b_i = k_i + \sum_{j \,:\, W \le S_j < W + k_i} R_j")
     st.markdown(r"""Ein Ausfall genau am Arbeitsende ($S_j = W + k_i$) gehört zum nächsten Beginn.
 
-**Eigenschaften (Spurprüfer).** Etwa I9: Wer früher am Gate fertig war, verlässt es nicht später:""")
+**Eigenschaften (Ablaufprüfer).** Etwa I9: Wer früher am Gate fertig war, verlässt es nicht später:""")
     st.latex(r"e_i < e_j \;\Rightarrow\; v_i \le v_j")
     st.markdown(r"""Die übrigen stehen im Reiter „Eigenschaften und Beziehungen“. R1 und R3 (Spurnummern), für $\ell_i < \ell_j$ und
 $e_i = e_j$:""")
@@ -634,8 +634,9 @@ Ausfalluhr nur Arbeit zählt; B1 braucht keine Voraussetzung (Verdoppeln ist auc
 Winter Simulation Conference, nennt das Neuprogrammieren kritischer Teile zum Vergleich als Verifikationstechnik. Balci, O. (1997),
 Verification, Validation and Accreditation of Simulation Models, Winter Simulation Conference, führt Zusicherungen (assertion checking)
 und das Einbauen von Fehlern (fault insertion testing) in seiner Übersicht der Techniken auf und hält vollständiges Testen für
-unmöglich. Beziehungen zwischen Läufen als Prüfung heißen metamorphes Testen (zu Simulationsmodellen: Raunak und Olsen 2021, nur
-Kurzfassung gelesen). Nichts davon ist hier neu.
+unmöglich. Beziehungen zwischen Läufen als Prüfung heißen metamorphes Testen: Chen, T. Y., Cheung, S. C. und Yiu, S. M. (1998),
+Metamorphic Testing: A New Approach for Generating Next Test Cases, Bericht HKUST-CS98-01 (arXiv 2002.12543), leiten aus bestandenen
+Testfällen neue ab und kommen dabei ohne Prüforakel aus. Nichts davon ist hier neu.
 """
     )
 

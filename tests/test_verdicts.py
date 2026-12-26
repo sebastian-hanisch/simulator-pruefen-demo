@@ -75,7 +75,7 @@ def test_verdikt_lesart():
     assert "meldet 1 Eingabe in ganzen Minuten" in einzahl and "melden in der einen abweichenden Eingabe" in einzahl
     art, text = E.verdikt_lesart(0, 0, 150, [], 0, 0, 0)
     assert art == "info" and "ohne Wirkung" in text
-    assert "meldet: Spurprüfer" in E.verdikt_lesart(0, 5, 150, ["Spurprüfer"], 0, 0, 0)[1]
+    assert "meldet: Ablaufprüfer" in E.verdikt_lesart(0, 5, 150, ["Ablaufprüfer"], 0, 0, 0)[1]
     text = E.verdikt_lesart(1, 4, 150, [], 0, 3, 2)[1]
     assert "in 3 von 5 abweichenden Eingaben und in 2 nicht abweichenden" in text and "meldet nichts" in text
 

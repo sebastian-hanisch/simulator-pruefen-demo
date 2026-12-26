@@ -8,7 +8,7 @@ Teil der Linie „Ereignisdiskrete Simulation“ in der „Konzepte“-Reihe fü
 
 ## Warum dieses Problem
 
-**Alles grün, und fünf Situationen kamen in den Zufallseingaben nie vor.** Mit 150 Eingaben mit feinen Zeiten (Zufalls-Seed 7) bestehen Handfälle, Spurprüfer, Prüfbeziehungen, die zweite Umsetzung und die Plausibilität; in diesen 150 Eingaben kommen von 19 Situationen aus den Regeln fünf nie vor: vier Gleichstände (zwei Spuren enden zugleich, Kran und Spur enden zugleich, Ankunft zugleich mit einem Ende, Ausfall genau am Arbeitsende) und eine aufgebrauchte Ausfallliste. Eine davon (Ankunft zugleich mit einem Ende) steckt in den Handfällen; die anderen vier kommen auch dort nicht vor. **Die Liste der 19 Situationen entstand nachträglich:** Wer sie schrieb, kannte die Liste der eingebauten Fehler.
+**Alles grün, und fünf Situationen kamen in den Zufallseingaben nie vor.** Mit 150 Eingaben mit feinen Zeiten (Zufalls-Seed 7) bestehen Handfälle, Ablaufprüfer, Prüfbeziehungen, die zweite Umsetzung und die Plausibilität; in diesen 150 Eingaben kommen von 19 Situationen aus den Regeln fünf nie vor: vier Gleichstände (zwei Spuren enden zugleich, Kran und Spur enden zugleich, Ankunft zugleich mit einem Ende, Ausfall genau am Arbeitsende) und eine aufgebrauchte Ausfallliste. Eine davon (Ankunft zugleich mit einem Ende) steckt in den Handfällen; die anderen vier kommen auch dort nicht vor. **Die Liste der 19 Situationen entstand nachträglich:** Wer sie schrieb, kannte die Liste der eingebauten Fehler.
 
 ## Modell
 
@@ -20,7 +20,7 @@ Teil der Linie „Ereignisdiskrete Simulation“ in der „Konzepte“-Reihe fü
 | Eingabeart | feine Ticks (0,000001 min) oder ganze Minuten | feine Ticks |
 | Länge der Ausfallliste | voll (80 Einträge) oder 2 Einträge | voll |
 | Lesart der offenen Stellen | Referenz, Lesart A, Lesart B | Referenz |
-| Prüfarten | Handfälle, Spurprüfer, Spurnummern-Regeln, Formel-Spezialfälle, Prüfbeziehungen, zweite Umsetzung, Plausibilität | alle außer Spurnummern-Regeln und Formeln |
+| Prüfarten | Handfälle, Ablaufprüfer, Spurnummern-Regeln, Formel-Spezialfälle, Prüfbeziehungen, zweite Umsetzung, Plausibilität | alle außer Spurnummern-Regeln und Formeln |
 | Eingebauter Fehler | keiner, f01 bis f24 (höchstens eine Regel ist ersetzt, auch nicht zusammen mit einer Lesart) | keiner |
 | Zufalls-Seed | 0 bis 999 | 7 |
 
@@ -38,7 +38,7 @@ Die Stellen hatte der zweite Entwickler vorab benannt; die Lesarten wurden nacht
 ## Methodik
 
 * **Referenzsimulator** (`spr_simulator.py`): Ereignisliste in ganzen Ticks, jede Regel eine Funktion. Lesarten und Fehler ersetzen genau eine Funktion, ohne Verzweigung im Ablauf.
-* **Prüfarten** (`spr_pruefungen.py`): vier von Hand gerechnete Handfälle; ein **Spurprüfer** mit 11 Eigenschaften (je mit dem Satz der Beschreibung), der Ausfälle und Kennzahlen selbst nachrechnet; drei **Spurnummern-Regeln**; sechs **Formel-Spezialfälle** (M/M/3, Cobham, M/G/1 mit Ausfällen, Tandem, Takt ohne Puffer) mit Bandbreite; sieben **Prüfbeziehungen** mit ihren Voraussetzungen; der Vergleich mit der **zweiten Umsetzung** (Zeiten, Spuren, Kennzahlen, ohne Toleranz); reine **Plausibilität**. Alle außer Spurnummern-Regeln und Vergleich sehen die Spur nicht an.
+* **Prüfarten** (`spr_pruefungen.py`): vier von Hand gerechnete Handfälle; ein **Ablaufprüfer** mit 11 Eigenschaften (je mit dem Satz der Beschreibung), der Ausfälle und Kennzahlen selbst nachrechnet; drei **Spurnummern-Regeln**; sechs **Formel-Spezialfälle** (M/M/3, Cobham, M/G/1 mit Ausfällen, Tandem, Takt ohne Puffer) mit Bandbreite; sieben **Prüfbeziehungen** mit ihren Voraussetzungen; der Vergleich mit der **zweiten Umsetzung** (Zeiten, Spuren, Kennzahlen, ohne Toleranz); reine **Plausibilität**. Alle außer Spurnummern-Regeln und Vergleich sehen die Spur nicht an.
 * **Situationen** (`spr_situationen.py`): 19 Merkmale, gezählt am Lauf des Referenzprogramms über einen Beobachter, der den Ablauf nicht ändert. Zähleinheit: Eingaben, in denen die Situation mindestens einmal vorkommt.
 * **Zufall:** SplitMix64, je Eingabe und Zweck ein eigener Strom; `spr_rng.py` ist die unveränderte Vorlage, `spr_zufall.py` rechnet dieselben Zahlen mit numpy (gleichverteilt bitgleich, Logarithmus höchstens 1 ulp).
 * **Vorgerechnet** (`generate_precomputed.py` → `precomputed_sweep.json`): die Häufigkeiten zur falschen Prüfbeziehung und die Matrix eingebauter Fehler mal Prüfart. **Nachmessung** (`tools/nachmessung.py` → `tools/nachmessung.json`): Voreinstellungen, Lesarten, Formel-Bänder, Rechenzeiten.
@@ -52,8 +52,8 @@ Soweit nichts anderes steht: 150 Eingaben je Art, Zufalls-Seed 7, volle Ausfalll
 | Was erzeugen die Eingaben? | Vier Handfälle: 8 von 19 Situationen. Feine Ticks: 14 von 19; die vier Gleichstände kommen in 0 Eingaben vor. Ganze Minuten: 18 von 19; die vier Gleichstände in 103 / 150 / 150 / 116 Eingaben. | `test_situationen_je_spalte` |
 | Welche Situation erreicht keine Familie mit voller Liste? | „Ausfallliste aufgebraucht, danach ein weiterer Kranbeginn“: in 0 von 304 Eingaben (4 + 150 + 150). Warum: 80 Einträge reichen im Mittel für 960 min (fein) bzw. 440 min (ganze Minuten) Kranarbeit, 60 Lkw bringen im Mittel 96 bzw. 120 min. | `test_ausfallliste` |
 | Helfen mehr Eingaben? | Mit 500 statt 150 Eingaben bleiben in beiden Arten dieselben Situationen aus; die letzte neue kommt bei 150 und bei 500 Eingaben jeweils schon mit der 4. Eingabe. | `test_mehr_eingaben` |
-| Liste auf 2 Einträge gekürzt | Erreicht in 116 von 150 Eingaben (beide Arten), also in jeder der 116 Eingaben mit Ausfallliste; der Spurprüfer meldet am Referenzprogramm weiter nichts. Kürzen hat auch einen Preis: „2 oder mehr Ausfälle in einer Arbeit“ kommt statt in 65 nur noch in 11 (fein) bzw. statt in 46 in 5 Eingaben (ganze Minuten) vor. | `test_ausfallliste` |
-| Zwei Lesarten | Mit feinen Ticks weichen beide in 0 von 150 Eingaben ab, mit ganzen Minuten Lesart A in 67, Lesart B in 26. Handfälle, Spurprüfer, Prüfbeziehungen, Plausibilität und die Formel-Spezialfälle melden bei beiden nichts; die zweite Umsetzung meldet genau die abweichenden Eingaben, weil ihr Autor an diesen Stellen wie die Referenz entschieden hat. | `test_lesarten` |
+| Liste auf 2 Einträge gekürzt | Erreicht in 116 von 150 Eingaben (beide Arten), also in jeder der 116 Eingaben mit Ausfallliste; der Ablaufprüfer meldet am Referenzprogramm weiter nichts. Kürzen hat auch einen Preis: „2 oder mehr Ausfälle in einer Arbeit“ kommt statt in 65 nur noch in 11 (fein) bzw. statt in 46 in 5 Eingaben (ganze Minuten) vor. | `test_ausfallliste` |
+| Zwei Lesarten | Mit feinen Ticks weichen beide in 0 von 150 Eingaben ab, mit ganzen Minuten Lesart A in 67, Lesart B in 26. Handfälle, Ablaufprüfer, Prüfbeziehungen, Plausibilität und die Formel-Spezialfälle melden bei beiden nichts; die zweite Umsetzung meldet genau die abweichenden Eingaben, weil ihr Autor an diesen Stellen wie die Referenz entschieden hat. | `test_lesarten` |
 | Eine Prüfung, die am richtigen Programm anschlägt | „Kürzere Zeiten machen keinen Lkw später fertig“: Handbeispiel mit zwei Lkw und einem Ausfall: erster Kranauftrag 3 → 2 min, Kranenden 9 und 14 → 3 und **19** min. Auf je 2 000 Eingaben (Zufalls-Seed 100, auf eine Spur und eine Klasse umgeformt, jede Dauer mit Wahrscheinlichkeit 0,3 halbiert (abgerundet, mindestens 1 Tick; eine 1 bleibt 1), 1 468 mit Ausfallliste): mit Ausfällen 284 (fein) bzw. 135 (ganze Minuten), zusammen 419 von 4 000; ohne Ausfälle 0 von 4 000. | `test_falsche_beziehung` |
 | „Ein Pufferplatz mehr macht keinen Lkw später fertig“ (eine Spur, eine Klasse) | 0 Verstöße in 4 000 mit und in 4 000 ohne Ausfälle. Beides folgt aus einer Rekursion aus Maximum und Summe (📐 in der App; eigene elementare Herleitung, nicht von außen gegengelesen; `test_oracle_simulator_pruefen.py` vergleicht die Rekursion mit dem Simulator). | `test_falsche_beziehung` |
 | Formel-Spezialfälle | Am Referenzprogramm liegen alle sechs im Band; mit 20 weiteren Formel-Seeds gab es keine Meldung (0 von 120). | `test_formeln` |
@@ -62,7 +62,7 @@ Soweit nichts anderes steht: 150 Eingaben je Art, Zufalls-Seed 7, volle Ausfalll
 
 ## Auch die Prüfung hatte eine Lücke
 
-Die Eigenschaft I9 des Spurprüfers verglich zuerst nur die **blockierten** Lkw untereinander. Ein Gegenleser ohne Kenntnis der Fehlerliste fand von Hand eine falsche Ausgabe, die damit, mit den übrigen Eigenschaften und mit den drei Spurnummern-Regeln besteht: Bei 2 Spuren ohne Puffer, Lkw (Ankunft, Gate, Kran) (0, 1, 10), (0, 2, 1), (0, 10, 1), nimmt der gerade fertige Lkw 2 dem länger blockierten Lkw 1 den Kran weg. Er selbst war nie blockiert. I9 vergleicht jetzt **alle** Lkw. Auf 16 200 Ausgaben (Referenz, beide Lesarten und die eingebauten Fehler, je 600 Läufe: 150 Eingaben je Art mit voller und mit gekürzter Liste; Eingaben ohne Liste kommen dabei doppelt vor) meldet der Spurprüfer mit alter und neuer I9 bei denselben Ausgaben; die Zahlen dieser Seite ändert das also nicht (`test_i9_luecke`).
+Die Eigenschaft I9 des Ablaufprüfers verglich zuerst nur die **blockierten** Lkw untereinander. Ein Gegenleser ohne Kenntnis der Fehlerliste fand von Hand eine falsche Ausgabe, die damit, mit den übrigen Eigenschaften und mit den drei Spurnummern-Regeln besteht: Bei 2 Spuren ohne Puffer, Lkw (Ankunft, Gate, Kran) (0, 1, 10), (0, 2, 1), (0, 10, 1), nimmt der gerade fertige Lkw 2 dem länger blockierten Lkw 1 den Kran weg. Er selbst war nie blockiert. I9 vergleicht jetzt **alle** Lkw. Auf 16 200 Ausgaben (Referenz, beide Lesarten und die eingebauten Fehler, je 600 Läufe: 150 Eingaben je Art mit voller und mit gekürzter Liste; Eingaben ohne Liste kommen dabei doppelt vor) meldet der Ablaufprüfer mit alter und neuer I9 bei denselben Ausgaben; die Zahlen dieser Seite ändert das also nicht (`test_i9_luecke`).
 
 ## Absichtlich eingebaute Fehler
 
@@ -70,8 +70,8 @@ Die Eigenschaft I9 des Spurprüfers verglich zuerst nur die **blockierten** Lkw 
 
 Die Liste (`spr_fehler.py`, 24 Einträge, jeder ersetzt genau eine Funktion) steht in der App mit Beschreibung, Stelle und Bedingung, unter der der Fehler überhaupt wirken kann; dazu die Matrix Fehler mal Prüfart mit drei Zuständen je Zelle: **nicht erreicht** (Ausgabe wie die Referenz bei allen Eingaben, mit denen die Prüfart das Programm aufruft), **erreicht, nicht bemerkt**, **bemerkt**. Für 150 Eingaben je Art und Zufalls-Seed 7 (`test_drei_faelle`, `test_f02_kuerzen`):
 
-* **Gesehen, nicht bemerkt:** f09 (gleichzeitig fertige Spuren in der Reihenfolge des Einplanens) ändert mit ganzen Minuten 98 Eingaben; der Spurprüfer sieht diese Läufe und meldet nichts. f16 (am längsten freie Spur zuerst) ändert bei feinen Ticks 86 Eingaben, alle nur in der Spurnummer; mit ganzen Minuten ändern sich in 61 von 70 abweichenden Eingaben auch Zeiten, und auch dort meldet der Spurprüfer nichts. Beide betreffen, welche Spur wann handelt; darauf schaut keine Eigenschaft des Spurprüfers. Die Spurnummern-Regeln melden f09 und f16 in jeder abweichenden Eingabe; sie wurden dafür geschrieben.
-* **Nie erreicht:** f22 (die Ausfallliste beginnt von vorn) ändert mit voller Liste keine Eingabe; mit 2 Einträgen 116 je Art, und der Spurprüfer meldet ihn dann in jeder davon.
+* **Gesehen, nicht bemerkt:** f09 (gleichzeitig fertige Spuren in der Reihenfolge des Einplanens) ändert mit ganzen Minuten 98 Eingaben; der Ablaufprüfer sieht diese Läufe und meldet nichts. f16 (am längsten freie Spur zuerst) ändert bei feinen Ticks 86 Eingaben, alle nur in der Spurnummer; mit ganzen Minuten ändern sich in 61 von 70 abweichenden Eingaben auch Zeiten, und auch dort meldet der Ablaufprüfer nichts. Beide betreffen, welche Spur wann handelt; darauf schaut keine Eigenschaft des Ablaufprüfers. Die Spurnummern-Regeln melden f09 und f16 in jeder abweichenden Eingabe; sie wurden dafür geschrieben.
+* **Nie erreicht:** f22 (die Ausfallliste beginnt von vorn) ändert mit voller Liste keine Eingabe; mit 2 Einträgen 116 je Art, und der Ablaufprüfer meldet ihn dann in jeder davon.
 * **Kürzen ist kein reiner Gewinn:** f02 (crane_down zählt auch nie eingetretene Ausfälle) ändert mit voller Liste je 116 Eingaben, mit 2 Einträgen keine, weil dann in jeder Eingabe mit Liste beide Ausfälle eintreten.
 * **Gleichstände:** f01, f03, f09 und f20 ändern mit feinen Ticks nichts; f16 dort nur Spurnummern.
 
@@ -102,9 +102,9 @@ Zufalls-Seed 7 stand vor dem ersten Lauf fest und wurde nicht ausgesucht; die Kr
 | Nur die Handfälle | bestanden, höchstens 10 von 19 | 8 | 100 von 100 (fest, die Handfälle hängen nicht am Seed) |
 | Ganze Minuten | bestanden, 18 von 19 | 18 | 100 von 100 |
 | Kurze Ausfallliste | Liste aufgebraucht in mehr als der Hälfte, bestanden | 116 von 150; 19 von 19 | 100 von 100 (102 bis 128 Eingaben; 18 oder 19 Situationen) |
-| Zwei Lesarten (A, ganze Minuten) | mindestens 10 abweichend, Spurprüfer 0 Meldungen, zweite Umsetzung meldet | 67 abweichend | 100 von 100 (52 bis 79) |
+| Zwei Lesarten (A, ganze Minuten) | mindestens 10 abweichend, Ablaufprüfer 0 Meldungen, zweite Umsetzung meldet | 67 abweichend | 100 von 100 (52 bis 79) |
 | Zwei Lesarten, feine Zeiten | 0 abweichend, bestanden | 0 | 100 von 100 |
-| Eingebaut: gesehen, nicht bemerkt (f09, ganze Minuten) | mindestens 10 abweichend, Spurprüfer 0 | 98 abweichend | 100 von 100 (79 bis 117) |
+| Eingebaut: gesehen, nicht bemerkt (f09, ganze Minuten) | mindestens 10 abweichend, Ablaufprüfer 0 | 98 abweichend | 100 von 100 (79 bis 117) |
 | Eingebaut: nie erreicht (f22, ganze Minuten) | volle Liste 0 abweichend, 2 Einträge mindestens die Hälfte | 0 und 116 | 100 von 100 (mit 2 Einträgen 102 bis 128) |
 
 ## Wer was geschrieben hat
@@ -121,7 +121,7 @@ Beschreibung, erster Simulator, zweite Umsetzung, Prüfungen, Fehlerliste, beide
 * „Abweichend“ heißt: anders als die Referenz dieser Seite; bei den Lesarten gab es vor Fassung 2 keine richtige Seite. In der Praxis gibt es keine Referenz, von der man weiß, dass sie stimmt.
 * Die Zählungen hängen an Eingabeart, Zahl, Zufalls-Seed und Länge der Ausfallliste; „nie“ gilt für die genannte Familie.
 * Die 19 Situationen sind grob. Auch „19 von 19“ heißt nur: nicht widerlegt.
-* Der Spurprüfer rechnet Ausfälle und Kennzahlen selbst nach und ist damit teilweise eine zweite Rechnung; seine Stärke hier sagt nichts über Spurprüfer allgemein.
+* Der Ablaufprüfer rechnet Ausfälle und Kennzahlen selbst nach und ist damit teilweise eine zweite Rechnung; seine Stärke hier sagt nichts über Ablaufprüfer allgemein.
 * Die Zählungen zu eingebauten Fehlern gelten nur für diese Liste.
 
 ## Annahmen, Grenzen und bekannte Probleme
@@ -160,13 +160,13 @@ Derselbe Text wie im Ausklapper der App:
   Überarbeitung war die Liste bekannt.
 * Die zweite Umsetzung ist nur in Aufbau und Entscheidungen unabhängig entstanden; die Anpassung an Fassung 2 geschah in Kenntnis des
   ersten Simulators.
-* Der Spurprüfer rechnet Ausfälle und Kennzahlen selbst nach und ist damit teilweise selbst eine zweite Rechnung.
+* Der Ablaufprüfer rechnet Ausfälle und Kennzahlen selbst nach und ist damit teilweise selbst eine zweite Rechnung.
 * „Abweichend“ heißt: anders als die Referenz dieser Seite. In der Praxis gibt es keine Referenz, von der man weiß, dass sie stimmt.
 <!-- annahmen-ende -->
 
 ## Verifikation
 
-* **Einheiten** an Mini-Instanzen von Hand (`tests/test_simulator.py`), je Situation eine Eingabe, die sie erzeugt, und eine, die sie nicht erzeugt (`tests/test_situationen.py`), je Eigenschaft des Spurprüfers eine gültige und eine verletzte Ausgabe, je Spurnummern-Regel eine Ausgabe, bei der nur sie meldet, je Prüfbeziehung ein Programm, das sie verletzt (`tests/test_pruefungen.py`).
+* **Einheiten** an Mini-Instanzen von Hand (`tests/test_simulator.py`), je Situation eine Eingabe, die sie erzeugt, und eine, die sie nicht erzeugt (`tests/test_situationen.py`), je Eigenschaft des Ablaufprüfers eine gültige und eine verletzte Ausgabe, je Spurnummern-Regel eine Ausgabe, bei der nur sie meldet, je Prüfbeziehung ein Programm, das sie verletzt (`tests/test_pruefungen.py`).
 * **Orakel** (`tests/test_oracle_simulator_pruefen.py`): eine Minutenschleife, die den Kran Tick für Tick arbeiten lässt und die Kennzahlen als Zeitmittel zählt, gegen den Simulator auf 400 kleinen Eingaben mit vielen Gleichständen (auch leere Lkw-Liste, w größer als die Zahl der Lkw) und auf 180 Läufen in ganzen Minuten (120 Eingaben und 60 davon mit kurzer Liste); Gegenkontrolle: sie widerspricht beiden Lesarten. Dazu die zweite Umsetzung auf 200 Eingaben je Art und den kleinen Eingaben, die Kranbelegung aus den Ausfallschwellen, die Rekursion für eine Spur und eine zweite Zählung der 19 Situationen allein aus Ein- und Ausgabe (gleich je Eingabe).
 * **Lesarten und Fehler** (`tests/test_lesarten_und_fehler.py`): jeder Schalter ersetzt genau eine Funktion und weicht auf mindestens einer Eingabe ab (f22 nur mit kurzer Liste); bei 20 der 24 Fehler prüft der Test außerdem, dass jede abweichende Eingabe der Testfamilien eine der zugeordneten Situationen enthält. Das ist der übliche Zweigtest.
 * **Ohne Fehlerdatei:** Ein Test startet eine Kopie der Demo ohne `spr_fehler.py`.
@@ -178,7 +178,7 @@ Derselbe Text wie im Ausklapper der App:
 
 ## Literatur
 
-In Teilen gelesen: Sargent, R. G. (2015): An Introductory Tutorial on Verification and Validation of Simulation Models. *Winter Simulation Conference*. Balci, O. (1997): Verification, Validation and Accreditation of Simulation Models. *Winter Simulation Conference*. Nur Kurzfassung: Raunak, Olsen (2021): Metamorphic Testing on the Continuum of Verification and Validation of Simulation Models (MET-Workshop). Neuprogrammieren zum Vergleich (Sargent), Zusicherungen und Fehlereinbau (Balci) und Prüfbeziehungen zwischen Läufen (metamorphes Testen) sind bekannte Techniken; die Demo zeigt sie an Beispielen und behauptet nichts Neues.
+In Teilen gelesen: Sargent, R. G. (2015): An Introductory Tutorial on Verification and Validation of Simulation Models. *Winter Simulation Conference*. Balci, O. (1997): Verification, Validation and Accreditation of Simulation Models. *Winter Simulation Conference*. Chen, T. Y., Cheung, S. C., Yiu, S. M. (1998): Metamorphic Testing: A New Approach for Generating Next Test Cases. Bericht HKUST-CS98-01, arXiv 2002.12543. Neuprogrammieren zum Vergleich (Sargent), Zusicherungen und Fehlereinbau (Balci) und Prüfbeziehungen zwischen Läufen (metamorphes Testen) sind bekannte Techniken; die Demo zeigt sie an Beispielen und behauptet nichts Neues.
 
 ## Dateistruktur
 

@@ -104,7 +104,7 @@ def test_fuenf_fehler_brauchen_gleichstaende_in_den_zeiten():
 
 
 def test_gesehen_nicht_bemerkt_und_nie_erreicht():
-    """Die Fälle, die die Seite vorführt: f09 und f16 weichen ab und der Spurprüfer schweigt, f22 wird mit voller Liste nie
+    """Die Fälle, die die Seite vorführt: f09 und f16 weichen ab und der Ablaufprüfer schweigt, f22 wird mit voller Liste nie
     erreicht. Die Spurnummern-Regeln melden f09 und f16 in jeder abweichenden Eingabe."""
     for kennung in ("f09", "f16"):
         for art in C.ART_WAHL:
