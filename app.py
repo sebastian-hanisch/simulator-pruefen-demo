@@ -152,6 +152,17 @@ Weiter unten: der Abschnitt **🚧 Wo die Annahmen enden**, der Ausklapper **⚠
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/simulator-pruefen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Man baut einen kleinen Umschlaghof im Rechner nach und prüft ihn. Alle Prüfungen melden nichts, das Licht ist grün. Heißt das, dass der Nachbau stimmt? **Nicht unbedingt.** Grün sagt nur etwas über die Lagen, die in den Testfällen vorkamen, und über die Dinge, auf die eine Prüfung schaut. Kommt eine Lage nie vor, etwa zwei Ereignisse im selben Augenblick, bleibt ein Fehler darin versteckt. Kommt sie vor, aber niemand schaut hin, bleibt er ebenfalls unbemerkt. Auch eine Prüfung selbst kann eine Lücke haben. Die Demo zählt, welche Lagen die Testfälle erzeugen, und zeigt absichtlich eingebaute Fehler. Alle Werte sind angenommen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/simulator-pruefen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Prüfung", expanded=True):
     st.markdown(
         """
@@ -597,6 +608,29 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(T.ANNAHMEN_MARKDOWN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/simulator-pruefen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Zahl der Spuren $c$, die Pufferplätze $K$, je Lkw Ankunft und Arbeitszeiten und eine Ausfallliste. Gesucht sind je Lkw die Spur und die Zeiten. Die Formeln beschreiben die Ausfalluhr, eine Reihenfolge-Eigenschaft und eine Rekursion für eine Spur.
+
+| Symbol | Bedeutung |
+|---|---|
+| $c$, $K$ | Zahl der Gate-Spuren und der Pufferplätze |
+| $a_i$, $u_i$ | Ankunft des Lkw $i$ und sein Eil-Kennzeichen |
+| $g_i$, $k_i$ | Gate-Dauer und Kranarbeit des Lkw $i$ in Ticks |
+| $(U_j, R_j)$ | Ausfall $j$: Arbeitszeit bis zum Ausfall und Reparaturzeit |
+| $S_j$ | Summe $U_1 + \dots + U_j$: aufgelaufene Arbeit, bei der Ausfall $j$ fällig ist |
+| $W$ | Arbeit aller früher am Kran bedienten Lkw |
+| $\ell_i$ | Spur des Lkw $i$ |
+| $s_i$, $e_i$ | Gate-Beginn und Gate-Ende |
+| $v_i$ | Zeitpunkt, zu dem die Spur frei wird |
+| $b_i$, $f_i$ | Kranbeginn und Kranende |
+| $d_i$ | Belegzeit des Krans durch Lkw $i$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/simulator-pruefen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** Spurzahl $c$, Puffer $K$, je Lkw $i = 0, \dots, n-1$ Ankunft $a_i$, Eil-Kennzeichen $u_i$, Gate-Dauer $g_i \ge 1$ und
